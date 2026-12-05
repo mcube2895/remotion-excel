@@ -84,7 +84,7 @@ export const ExcelEpisode: React.FC<EpisodeProps> = ({
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-    return (hasVoiceover ? 0.15 : 0.34) * fadeIn * fadeOut;
+    return (hasVoiceover ? 0.11 : 0.28) * fadeIn * fadeOut;
   };
 
   return (

@@ -223,110 +223,77 @@ function wavToMp3(wavPath, mp3Path) {
   fs.unlinkSync(wavPath);
 }
 
-/** Upbeat 112 BPM Pop / Chill-Hop Groove BGM */
+/**
+ * Soft, Warm, Silky Lo-Fi Ambient Piano Pad (82 BPM, ZERO harsh drums/hi-hats!)
+ * Low-passed via ffmpeg (1600Hz) so it sounds warm, cozy, and soothing behind narration.
+ */
 function generateUpbeatBgm(outMp3, durationSec = 75) {
   const total = SAMPLE_RATE * durationSec;
   const left = new Float32Array(total);
   const right = new Float32Array(total);
 
-  const bpm = 112;
-  const beatDur = 60 / bpm;
-  const stepDur = beatDur / 4;
-  const barDur = beatDur * 4;
+  const bpm = 82;
+  const barDur = (60 / bpm) * 4;
 
+  // Warm jazz/lo-fi piano chords: Cmaj9 -> Am9 -> Fmaj9 -> G6
   const chords = [
-    [174.61, 220.0, 261.63, 329.63],
-    [196.0, 246.94, 293.66, 329.63],
-    [164.81, 196.0, 246.94, 293.66],
-    [220.0, 261.63, 329.63, 392.0],
+    [130.81, 164.81, 196.0, 246.94, 293.66], // Cmaj9
+    [110.0, 164.81, 196.0, 246.94, 261.63],  // Am9
+    [87.31, 130.81, 164.81, 196.0, 220.0],   // Fmaj9
+    [98.0, 146.83, 164.81, 196.0, 246.94],   // G6
   ];
-  const bassRoots = [87.31, 98.0, 82.41, 110.0];
-  const melodyBar = [523.25, 0, 659.25, 0, 587.33, 0, 523.25, 440.0, 0, 523.25, 659.25, 0, 783.99, 0, 659.25, 0];
-  const kickPattern = [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0];
-  const clapPattern = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
-  const hatPattern = [0.6, 0.25, 0.8, 0.25, 0.6, 0.25, 0.9, 0.35, 0.6, 0.25, 0.8, 0.25, 0.6, 0.25, 0.95, 0.4];
 
-  let seed = 2026;
-  const nextRand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed / 2147483647) * 2 - 1;
-  };
-  let hpPrev = 0;
-  let hpNoisePrev = 0;
+  // Simple 1-pole lowpass state for silky smooth warmth
+  let lpL = 0;
+  let lpR = 0;
+  const alpha = 0.08;
 
   for (let i = 0; i < total; i++) {
     const t = i / SAMPLE_RATE;
     const barIdx = Math.floor(t / barDur);
-    const chordIdx = barIdx % chords.length;
+    const chord = chords[barIdx % chords.length];
     const barTime = t % barDur;
-    const stepIdx = Math.floor(barTime / stepDur) % 16;
-    const stepTime = barTime % stepDur;
 
-    const chord = chords[chordIdx];
-    const bassFreq = bassRoots[chordIdx];
+    // Gentle swell in & smooth fade across each bar (no clicks, no sharp attacks)
+    const env = Math.sin((barTime / barDur) * Math.PI) * 0.65 + 0.35;
+    const tremolo = 0.92 + 0.08 * Math.sin(2 * Math.PI * 1.4 * t);
 
-    const chordEnv =
-      Math.min(1, barTime / 0.04) * Math.exp(-barTime * 1.1) * 0.65 +
-      (barTime > beatDur * 2.5 ? Math.exp(-(barTime - beatDur * 2.5) * 2.2) * 0.35 : 0);
-
-    let padL = 0;
-    let padR = 0;
+    let rawL = 0;
+    let rawR = 0;
     for (let n = 0; n < chord.length; n++) {
       const f = chord[n];
-      const fm = Math.sin(2 * Math.PI * f * 2 * t) * 0.25 * Math.exp(-barTime * 3);
-      const tone = Math.sin(2 * Math.PI * f * t + fm);
-      const pan = n % 2 === 0 ? 0.65 : 0.35;
-      padL += tone * pan;
-      padR += tone * (1 - pan);
-    }
-    padL = (padL / chord.length) * chordEnv * 0.28;
-    padR = (padR / chord.length) * chordEnv * 0.28;
-
-    let leadL = 0;
-    let leadR = 0;
-    const mFreq = melodyBar[stepIdx];
-    if (mFreq > 0) {
-      const mEnv = Math.exp(-stepTime * 14);
-      const val =
-        (Math.sin(2 * Math.PI * mFreq * t) * 0.8 + Math.sin(2 * Math.PI * mFreq * 3 * t) * 0.12 * Math.exp(-stepTime * 28)) *
-        mEnv *
-        0.16;
-      leadL = val * (stepIdx % 4 < 2 ? 0.7 : 0.3);
-      leadR = val * (stepIdx % 4 < 2 ? 0.3 : 0.7);
+      // Slight gentle chorus detune for lush warm stereo width
+      const sL = Math.sin(2 * Math.PI * (f - 0.18) * t);
+      const sR = Math.sin(2 * Math.PI * (f + 0.18) * t);
+      const weight = n === 0 ? 0.38 : 0.22;
+      rawL += sL * weight;
+      rawR += sR * weight;
     }
 
-    const bassGate = kickPattern[stepIdx] ? 1.0 : stepIdx % 4 === 2 ? 0.55 : 0.2;
-    const bass =
-      (Math.sin(2 * Math.PI * bassFreq * t) * 0.8 + Math.sin(2 * Math.PI * bassFreq * 2 * t) * 0.2) *
-      Math.exp(-stepTime * 6.5) *
-      bassGate *
-      0.34;
+    // Soft gentle bell-less electric piano touch on beat 1 & 3
+    const halfBarTime = barTime % (barDur / 2);
+    const keyNote = chord[(barIdx + (barTime > barDur / 2 ? 3 : 2)) % chord.length] * 2;
+    const keyEnv = Math.min(1, halfBarTime / 0.08) * Math.exp(-halfBarTime * 2.2);
+    const keyTone = Math.sin(2 * Math.PI * keyNote * t) * keyEnv * 0.12;
 
-    let kick = 0;
-    if (kickPattern[stepIdx] && stepTime < 0.16) {
-      const kFreq = 135 * Math.exp(-stepTime * 34) + 46;
-      kick = Math.sin(2 * Math.PI * kFreq * stepTime) * Math.exp(-stepTime * 20) * 0.38;
-    }
+    const targetL = (rawL * env * tremolo + keyTone * 0.6) * 0.32;
+    const targetR = (rawR * env * tremolo + keyTone * 0.4) * 0.32;
 
-    const white = nextRand();
-    const hp = 0.85 * (hpPrev + white - hpNoisePrev);
-    hpPrev = hp;
-    hpNoisePrev = white;
+    lpL = lpL + alpha * (targetL - lpL);
+    lpR = lpR + alpha * (targetR - lpR);
 
-    let clap = 0;
-    if (clapPattern[stepIdx] && stepTime < 0.12) {
-      const snap = Math.sin(2 * Math.PI * 190 * stepTime) * Math.exp(-stepTime * 35) * 0.25;
-      clap = (hp * Math.exp(-stepTime * 28) * 0.22 + snap) * 0.85;
-    }
-    const hat = hp * Math.exp(-stepTime * 55) * hatPattern[stepIdx] * 0.09;
-
-    left[i] = Math.tanh((padL + leadL + bass + kick + clap * 0.95 + hat * 0.8) * 1.1);
-    right[i] = Math.tanh((padR + leadR + bass + kick + clap * 1.05 + hat * 1.2) * 1.1);
+    left[i] = lpL;
+    right[i] = lpR;
   }
 
   const tmp = path.join(AUDIO_DIR, '_tmp_bgm.wav');
   writeStereoWav(tmp, left, right);
-  wavToMp3(tmp, outMp3);
+  execFileSync(
+    'ffmpeg',
+    ['-y', '-i', tmp, '-af', 'lowpass=f=1500,loudnorm=I=-22:TP=-3:LRA=11', '-codec:a', 'libmp3lame', '-q:a', '3', outMp3],
+    {stdio: 'ignore'}
+  );
+  fs.unlinkSync(tmp);
 }
 
 function generateWhooshSfx() {
