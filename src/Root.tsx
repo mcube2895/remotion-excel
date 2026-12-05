@@ -1,73 +1,52 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
-import {loadFont} from '@remotion/google-fonts/PlusJakartaSans';
-import {
-  Video1GajiNumpangLewat,
-  Video1Props,
-} from './compositions/Video1GajiNumpangLewat';
-import {CoverVideo1} from './compositions/CoverVideo1';
-import {Video2GajiCicilan} from './compositions/Video2GajiCicilan';
-import {CoverVideo2} from './compositions/CoverVideo2';
-import {
-  VIDEO1_DURATION_FRAMES,
-  VIDEO_FPS,
-  VIDEO_HEIGHT,
-  VIDEO_WIDTH,
-} from './theme';
+import {loadFont as loadJakarta} from '@remotion/google-fonts/PlusJakartaSans';
+import {loadFont as loadMono} from '@remotion/google-fonts/JetBrainsMono';
+import {EPISODES, estimateTimeline} from './data/timeline';
+import {EpisodeProps, ExcelEpisode} from './compositions/ExcelEpisode';
+import {CoverProps, EpisodeCover} from './compositions/EpisodeCover';
+import {FPS, H, W} from './theme';
 
-loadFont('normal', {
-  weights: ['600', '700', '800'],
-  subsets: ['latin'],
-});
-
-const defaultVideoProps: Video1Props = {
-  hasVoiceover: false,
-  hasBgm: true,
-  hasSfx: true,
-};
+loadJakarta('normal', {weights: ['700', '800'], subsets: ['latin']});
+loadMono('normal', {weights: ['700'], subsets: ['latin']});
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* VIDEO 1: Gaji Numpang Lewat */}
-      <Composition
-        id="Video1GajiNumpangLewat"
-        component={Video1GajiNumpangLewat}
-        durationInFrames={VIDEO1_DURATION_FRAMES}
-        fps={VIDEO_FPS}
-        width={VIDEO_WIDTH}
-        height={VIDEO_HEIGHT}
-        defaultProps={defaultVideoProps}
-        calculateMetadata={({props}) => ({
-          durationInFrames: props.totalFrames ?? VIDEO1_DURATION_FRAMES,
-        })}
-      />
-      <Still
-        id="CoverVideo1"
-        component={CoverVideo1}
-        width={VIDEO_WIDTH}
-        height={VIDEO_HEIGHT}
-      />
+      {EPISODES.map((ep) => {
+        const est = estimateTimeline(ep);
+        const defaultProps: EpisodeProps = {
+          episodeId: ep.id,
+          hasVoiceover: false,
+          hasBgm: true,
+          hasSfx: true,
+        };
+        const coverProps: CoverProps = {episodeId: ep.id};
 
-      {/* VIDEO 2: Simulasi Gaji + Punya Cicilan Tetap Bisa Nabung */}
-      <Composition
-        id="Video2GajiCicilan"
-        component={Video2GajiCicilan}
-        durationInFrames={1860}
-        fps={VIDEO_FPS}
-        width={VIDEO_WIDTH}
-        height={VIDEO_HEIGHT}
-        defaultProps={defaultVideoProps}
-        calculateMetadata={({props}) => ({
-          durationInFrames: props.totalFrames ?? 1860,
-        })}
-      />
-      <Still
-        id="CoverVideo2"
-        component={CoverVideo2}
-        width={VIDEO_WIDTH}
-        height={VIDEO_HEIGHT}
-      />
+        return (
+          <React.Fragment key={ep.id}>
+            <Composition
+              id={ep.id}
+              component={ExcelEpisode}
+              durationInFrames={est.totalFrames}
+              fps={FPS}
+              width={W}
+              height={H}
+              defaultProps={defaultProps}
+              calculateMetadata={({props}) => ({
+                durationInFrames: props.totalFrames ?? est.totalFrames,
+              })}
+            />
+            <Still
+              id={`cover-${ep.id}`}
+              component={EpisodeCover}
+              width={W}
+              height={H}
+              defaultProps={coverProps}
+            />
+          </React.Fragment>
+        );
+      })}
     </>
   );
 };
