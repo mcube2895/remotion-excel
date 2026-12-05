@@ -1,0 +1,893 @@
+[
+  {
+    "id": "ep01",
+    "number": 1,
+    "title": "XLOOKUP vs VLOOKUP",
+    "emoji": "🔍",
+    "coverTitle": "STOP PAKAI VLOOKUP!",
+    "coverHighlight": "Pakai XLOOKUP",
+    "coverSub": "Anti error & bisa cari ke kiri",
+    "coverFormula": "=XLOOKUP(G2, A:A, D:D)",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "🔍",
+        "title": "MASIH PAKAI VLOOKUP?",
+        "highlight": "Ganti XLOOKUP!",
+        "sub": "5 detik langsung beres",
+        "lines": [
+          {"t": "2026 masih ribet ngitung nomor kolom pakai VLOOKUP?", "s": "Dua ribu dua puluh enam masih ribet ngitung nomor kolom pakai VLOOKUP?"},
+          {"t": "Stop! Pakai XLOOKUP, lima detik langsung beres!"}
+        ]
+      },
+      {
+        "type": "list",
+        "bad": true,
+        "title": "Masalah VLOOKUP",
+        "items": [
+          {"icon": "🔢", "text": "Harus ngitung nomor kolom"},
+          {"icon": "💥", "text": "Kolom nambah = error #REF!"},
+          {"icon": "⬅️", "text": "Nggak bisa cari ke kiri"}
+        ],
+        "stamp": "RIBET & RAWAN ERROR",
+        "lines": [
+          {"t": "Masalah VLOOKUP itu nyebelin: harus ngitung nomor kolom."},
+          {"t": "Kolomnya nambah dikit, rumusnya langsung error."},
+          {"t": "Datanya ada di sebelah kiri? VLOOKUP langsung nyerah!"}
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Rumus XLOOKUP",
+        "cell": "H2",
+        "formula": "=XLOOKUP(G2, A2:A7, D2:D7, \"Tidak Ada\")",
+        "args": [
+          {"text": "G2", "label": "Data yang dicari", "color": "blue"},
+          {"text": "A2:A7", "label": "Kolom pencarian", "color": "green"},
+          {"text": "D2:D7", "label": "Kolom hasil", "color": "yellow"},
+          {"text": "\"Tidak Ada\"", "label": "Kalau nggak ketemu", "color": "pink"}
+        ],
+        "lines": [
+          {"t": "Caranya: ketik XLOOKUP, klik data yang mau dicari."},
+          {"t": "Blok kolom pencariannya, lalu blok kolom hasilnya. Selesai!"},
+          {"t": "Tambah teks \"Tidak Ada\" di ujung, biar nggak muncul error #N/A.", "s": "Tambah teks tidak ada di ujung, biar nggak muncul error en a."}
+        ]
+      },
+      {
+        "type": "sheet",
+        "title": "Langsung Ketemu!",
+        "bar": "=XLOOKUP(\"K-004\", A2:A7, D2:D7)",
+        "columns": ["ID", "Nama", "Divisi", "Gaji"],
+        "rows": [
+          ["K-001", "Rina", "Finance", "Rp 6.200.000"],
+          ["K-002", "Bayu", "Marketing", "Rp 5.800.000"],
+          ["K-003", "Tari", "HR", "Rp 5.500.000"],
+          ["K-004", "Dimas", "IT", "Rp 7.500.000"],
+          ["K-005", "Laras", "Sales", "Rp 6.000.000"],
+          ["K-006", "Fajar", "Ops", "Rp 5.300.000"]
+        ],
+        "highlightRows": [3],
+        "result": {"label": "Gaji K-004", "value": "Rp 7.500.000"},
+        "lines": [
+          {"t": "Lihat, datanya langsung ketemu tanpa ngitung kolom ke berapa."},
+          {"t": "Bisa cari ke kanan, bisa cari ke kiri, jauh lebih aman!"}
+        ]
+      },
+      {
+        "type": "compare",
+        "style": "bad",
+        "title": "Udah Saatnya Pensiun!",
+        "leftLabel": "VLOOKUP",
+        "rightLabel": "XLOOKUP",
+        "left": ["Hitung nomor kolom", "Error kalau kolom nambah", "Cuma bisa ke kanan", "Muncul #N/A jelek"],
+        "right": ["Tinggal blok kolom", "Aman walau kolom nambah", "Bisa ke kiri & kanan", "Pesan error custom"],
+        "lines": [
+          {"t": "Jadi udah saatnya pensiun dari VLOOKUP!"}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Save biar nggak lupa!",
+        "lines": [
+          {"t": "Save video ini biar nggak lupa pas ngerjain laporan,"},
+          {"t": "dan follow buat trik Excel gampang tiap hari!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep02",
+    "number": 2,
+    "title": "Flash Fill Ctrl + E",
+    "emoji": "⚡",
+    "coverTitle": "PISAH NAMA 2 DETIK",
+    "coverHighlight": "Ctrl + E",
+    "coverSub": "Tanpa rumus sama sekali!",
+    "coverFormula": "⌨️  Ctrl + E  =  Flash Fill",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "⚡",
+        "title": "MISAHIN NAMA MANUAL?",
+        "highlight": "Pantas lembur!",
+        "sub": "Cuma butuh 1 shortcut",
+        "lines": [
+          {"t": "Masih misahin nama depan sama nama belakang satu per satu di Excel?"},
+          {"t": "Pantas kamu lembur terus!"}
+        ]
+      },
+      {
+        "type": "list",
+        "bad": true,
+        "title": "Kalau datanya 500 baris...",
+        "items": [
+          {"icon": "⏰", "text": "Ngetik ulang satu-satu"},
+          {"icon": "😵", "text": "Tangan pegel, mata capek"},
+          {"icon": "❌", "text": "Rawan salah ketik"}
+        ],
+        "stamp": "BUANG WAKTU!",
+        "lines": [
+          {"t": "Bayangin kalau datanya ada lima ratus baris, bisa pegel tanganmu!"},
+          {"t": "Padahal ada satu tombol ajaib tanpa rumus, namanya Flash Fill."}
+        ]
+      },
+      {
+        "type": "keys",
+        "title": "Ketik 1 contoh, lalu...",
+        "combos": [
+          {"keys": ["Ctrl", "E"], "desc": "Flash Fill", "effect": "Ketik 1 contoh ➜ sisanya otomatis"}
+        ],
+        "lines": [
+          {"t": "Caranya: ketik contoh hasilnya di baris pertama aja, misal Budi."},
+          {"t": "Lalu tekan Ctrl + E di keyboard!", "s": "Lalu tekan Control plus E di keyboard!"}
+        ]
+      },
+      {
+        "type": "sheet",
+        "title": "BOOM! Terisi Otomatis",
+        "columns": ["Nama Lengkap", "Nama Depan"],
+        "rows": [
+          ["Budi Santoso", "Budi"],
+          ["Siti Rahma", "Siti"],
+          ["Andi Pratama", "Andi"],
+          ["Dewi Lestari", "Dewi"],
+          ["Rizky Maulana", "Rizky"],
+          ["Nadia Putri", "Nadia"],
+          ["Fajar Nugroho", "Fajar"]
+        ],
+        "fillCol": 1,
+        "fillFrom": 1,
+        "lines": [
+          {"t": "Boom! Semua baris di bawahnya langsung terisi mengikuti polamu!"}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Bisa buat apa aja?",
+        "items": [
+          {"icon": "📧", "text": "Gabung nama jadi email"},
+          {"icon": "📱", "text": "Ambil kode nomor HP"},
+          {"icon": "📅", "text": "Rapihin format tanggal"},
+          {"icon": "🔤", "text": "Gabung nama + kode"}
+        ],
+        "lines": [
+          {"t": "Nggak cuma misahin nama, Flash Fill bisa gabungin nama jadi email,"},
+          {"t": "ambil kode nomor HP, sampai rapihin format tanggal."}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Wajib kamu kuasai!",
+        "lines": [
+          {"t": "Save dulu video ini biar gampang nyarinya,"},
+          {"t": "dan follow buat shortcut Excel lainnya!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep03",
+    "number": 3,
+    "title": "SUMIFS Multi Kriteria",
+    "emoji": "💰",
+    "coverTitle": "REKAP DATA OTOMATIS",
+    "coverHighlight": "Pakai SUMIFS",
+    "coverSub": "Multi kriteria, anti filter manual",
+    "coverFormula": "=SUMIFS(D:D, B:B, \"Kopi\")",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "💰",
+        "title": "REKAP PAKAI FILTER MANUAL?",
+        "highlight": "Jangan lagi!",
+        "sub": "Pakai SUMIFS",
+        "lines": [
+          {"t": "Disuruh bos rekap total penjualan per produk per kota,"},
+          {"t": "tapi masih kamu filter lalu jumlahin manual? Jangan lagi!"}
+        ]
+      },
+      {
+        "type": "list",
+        "bad": true,
+        "title": "Cara manual itu...",
+        "items": [
+          {"icon": "🔁", "text": "Data berubah = ulang dari nol"},
+          {"icon": "🧮", "text": "Jumlahin pakai kalkulator"},
+          {"icon": "😰", "text": "Takut salah angka"}
+        ],
+        "stamp": "CAPEK & RAWAN SALAH",
+        "lines": [
+          {"t": "Kalau datanya berubah, kamu harus ngulang dari nol!"},
+          {"t": "Pakai SUMIFS aja, rumus wajib anak admin dan keuangan."}
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Rumus SUMIFS",
+        "cell": "G2",
+        "formula": "=SUMIFS(D2:D8, B2:B8, \"Kopi\", C2:C8, \"Jakarta\")",
+        "args": [
+          {"text": "D2:D8", "label": "Kolom yang dijumlah", "color": "blue"},
+          {"text": "B2:B8", "label": "Kolom produk", "color": "green"},
+          {"text": "\"Kopi\"", "label": "Kriteria 1", "color": "yellow"},
+          {"text": "C2:C8", "label": "Kolom kota", "color": "purple"},
+          {"text": "\"Jakarta\"", "label": "Kriteria 2", "color": "pink"}
+        ],
+        "lines": [
+          {"t": "Ketik SUMIFS, pertama blok kolom angka yang mau dijumlahin."},
+          {"t": "Kedua, blok kolom produk lalu pilih kriteria Kopi."},
+          {"t": "Ketiga, blok kolom kota lalu pilih kriteria Jakarta."}
+        ]
+      },
+      {
+        "type": "sheet",
+        "title": "Total Kopi di Jakarta",
+        "bar": "=SUMIFS(D2:D8, B2:B8, \"Kopi\", C2:C8, \"Jakarta\")",
+        "columns": ["Tgl", "Produk", "Kota", "Total"],
+        "rows": [
+          ["01/12", "Kopi", "Jakarta", "Rp 450.000"],
+          ["01/12", "Teh", "Bandung", "Rp 200.000"],
+          ["02/12", "Kopi", "Bandung", "Rp 300.000"],
+          ["03/12", "Kopi", "Jakarta", "Rp 520.000"],
+          ["03/12", "Roti", "Jakarta", "Rp 150.000"],
+          ["04/12", "Kopi", "Jakarta", "Rp 380.000"],
+          ["04/12", "Teh", "Jakarta", "Rp 120.000"]
+        ],
+        "highlightRows": [0, 3, 5],
+        "result": {"label": "Kopi • Jakarta", "value": "Rp 1.350.000"},
+        "lines": [
+          {"t": "Enter! Langsung keluar total penjualan Kopi khusus di Jakarta!"}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Kelebihan SUMIFS",
+        "items": [
+          {"icon": "➕", "text": "Bisa puluhan kriteria"},
+          {"icon": "🔄", "text": "Update otomatis"},
+          {"icon": "📊", "text": "Cocok buat laporan bulanan"}
+        ],
+        "lines": [
+          {"t": "Mau tambah kriteria bulan atau nama sales? Tinggal tambah koma lagi!"},
+          {"t": "Data transaksi nambah, angkanya langsung update otomatis."}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Bekal wajib kerja!",
+        "lines": [
+          {"t": "Save video ini buat bekal kerja,"},
+          {"t": "dan follow biar makin jago Excel!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep04",
+    "number": 4,
+    "title": "IF & IFS Otomatis",
+    "emoji": "✅",
+    "coverTitle": "STATUS OTOMATIS",
+    "coverHighlight": "Rumus IF & IFS",
+    "coverSub": "Lulus / Remedial tanpa ngetik",
+    "coverFormula": "=IF(B2>=75, \"LULUS\", \"REMEDIAL\")",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "✅",
+        "title": "NGETIK \"LULUS\" MANUAL?",
+        "highlight": "Bikin otomatis!",
+        "sub": "Rumus IF & IFS",
+        "lines": [
+          {"t": "Masih ngetik kata Lulus atau Tidak Lulus manual satu-satu?"},
+          {"t": "Sini aku kasih tau cara otomatisnya!"}
+        ]
+      },
+      {
+        "type": "flow",
+        "title": "Logika Rumus IF",
+        "example": "Nilai = 82",
+        "condition": "Nilai ≥ 75 ?",
+        "yes": "LULUS",
+        "no": "REMEDIAL",
+        "exampleBranch": "yes",
+        "lines": [
+          {"t": "Pakai rumus IF. Kalau nilai di atas tujuh puluh lima berarti Lulus,"},
+          {"t": "kalau di bawah itu, Remedial."}
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Rumus IF",
+        "cell": "C2",
+        "formula": "=IF(B2>=75, \"LULUS\", \"REMEDIAL\")",
+        "args": [
+          {"text": "B2>=75", "label": "Syarat", "color": "blue"},
+          {"text": "\"LULUS\"", "label": "Kalau benar", "color": "green"},
+          {"text": "\"REMEDIAL\"", "label": "Kalau salah", "color": "pink"}
+        ],
+        "lines": [
+          {"t": "Ketik IF, klik sel nilainya, tulis lebih besar sama dengan 75,", "s": "Ketik IF, klik sel nilainya, tulis lebih besar sama dengan tujuh puluh lima,"},
+          {"t": "lalu isi LULUS dan REMEDIAL. Enter, beres!"}
+        ]
+      },
+      {
+        "type": "sheet",
+        "title": "Status Terisi Otomatis",
+        "bar": "=IF(B2>=75, \"LULUS\", \"REMEDIAL\")",
+        "columns": ["Nama", "Nilai", "Status"],
+        "rows": [
+          ["Rina", "88", "LULUS"],
+          ["Bayu", "72", "REMEDIAL"],
+          ["Tari", "95", "LULUS"],
+          ["Dimas", "64", "REMEDIAL"],
+          ["Laras", "79", "LULUS"],
+          ["Fajar", "81", "LULUS"]
+        ],
+        "fillCol": 2,
+        "fillFrom": 0,
+        "colorize": {"LULUS": "green", "REMEDIAL": "red"},
+        "lines": [
+          {"t": "Lihat, semua statusnya langsung terisi otomatis ke bawah!"}
+        ]
+      },
+      {
+        "type": "compare",
+        "style": "code",
+        "title": "Kondisi lebih dari 2?",
+        "leftLabel": "IF Bertumpuk 😵",
+        "rightLabel": "IFS ✨",
+        "left": ["=IF(B2>=85,\"A\",", "  IF(B2>=75,\"B\",", "    IF(B2>=60,\"C\",", "      \"D\")))"],
+        "right": ["=IFS(", "  B2>=85,\"A\",", "  B2>=75,\"B\",", "  B2>=60,\"C\",", "  TRUE,\"D\")"],
+        "lines": [
+          {"t": "Kalau kondisinya lebih dari dua, jangan bikin IF bertumpuk yang bikin pusing!"},
+          {"t": "Langsung pakai IFS, jauh lebih rapi dan anti bingung!"}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Simpan trik ini!",
+        "lines": [
+          {"t": "Bisa buat cek target sales sampai status stok."},
+          {"t": "Save dulu biar nggak lupa, dan follow buat trik berikutnya!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep05",
+    "number": 5,
+    "title": "TRIM + PROPER",
+    "emoji": "🧹",
+    "coverTitle": "DATA COPAS BERANTAKAN?",
+    "coverHighlight": "TRIM + PROPER",
+    "coverSub": "Rapi dalam 5 detik",
+    "coverFormula": "=PROPER(TRIM(A2))",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "🧹",
+        "title": "DATA COPAS BERANTAKAN?",
+        "highlight": "Rapi 5 detik!",
+        "sub": "TRIM + PROPER",
+        "lines": [
+          {"t": "Pernah copas data dari WA atau PDF ke Excel,"},
+          {"t": "tapi spasinya berantakan dan huruf besar kecilnya acak-acakan?"}
+        ]
+      },
+      {
+        "type": "list",
+        "bad": true,
+        "title": "Data kotor bikin...",
+        "items": [
+          {"icon": "↔️", "text": "Spasi dobel & nyasar"},
+          {"icon": "🔠", "text": "Huruf besar kecil acak"},
+          {"icon": "💥", "text": "Rumus lookup jadi error"}
+        ],
+        "stamp": "JANGAN EDIT MANUAL!",
+        "lines": [
+          {"t": "Jangan diedit manual satu-satu, habis waktumu!"},
+          {"t": "Gabungkan dua rumus pembersih ini: TRIM dan PROPER."}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "2 Rumus Pembersih",
+        "items": [
+          {"icon": "✂️", "text": "TRIM ➜ hapus spasi berlebih"},
+          {"icon": "🔤", "text": "PROPER ➜ huruf awal kapital"}
+        ],
+        "lines": [
+          {"t": "TRIM fungsinya menghapus semua spasi dobel dan spasi nyasar."},
+          {"t": "PROPER bikin huruf awal setiap kata jadi kapital."}
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Gabungkan Jadi Satu",
+        "cell": "B2",
+        "formula": "=PROPER(TRIM(A2))",
+        "args": [
+          {"text": "PROPER", "label": "Rapikan huruf", "color": "green"},
+          {"text": "TRIM", "label": "Hapus spasi", "color": "blue"},
+          {"text": "A2", "label": "Sel berantakan", "color": "yellow"}
+        ],
+        "lines": [
+          {"t": "Caranya ketik PROPER, buka kurung, lalu TRIM,"},
+          {"t": "klik sel yang berantakan, tutup kurung dua kali, Enter!"}
+        ]
+      },
+      {
+        "type": "compare",
+        "style": "code",
+        "title": "Before vs After",
+        "leftLabel": "Sebelum 😩",
+        "rightLabel": "Sesudah ✨",
+        "left": ["\"  bUdI   sAnToSo \"", "\"siti    RAHMA\"", "\" aNDI pratama  \""],
+        "right": ["Budi Santoso", "Siti Rahma", "Andi Pratama"],
+        "lines": [
+          {"t": "Lihat bedanya, langsung rapi seragam kayak diketik ulang!"},
+          {"t": "Terakhir Copy lalu Paste Values biar jadi teks permanen."}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Trik penyelamat!",
+        "lines": [
+          {"t": "Save trik penyelamat ini ya,"},
+          {"t": "dan follow buat tips Excel lainnya!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep06",
+    "number": 6,
+    "title": "COUNTIFS",
+    "emoji": "🧾",
+    "coverTitle": "HITUNG DATA OTOMATIS",
+    "coverHighlight": "Pakai COUNTIFS",
+    "coverSub": "Absensi & order anti salah",
+    "coverFormula": "=COUNTIFS(A:A, \"Andi\", C:C, \"Telat\")",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "🧾",
+        "title": "HITUNG PAKAI JARI?",
+        "highlight": "Bahaya salah!",
+        "sub": "Pakai COUNTIFS",
+        "lines": [
+          {"t": "Hitung berapa kali karyawan telat masih pakai jari di layar?"},
+          {"t": "Bahaya salah hitung!"}
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Rumus COUNTIFS",
+        "cell": "F2",
+        "formula": "=COUNTIFS(A2:A8, \"Andi\", C2:C8, \"Telat\")",
+        "args": [
+          {"text": "A2:A8", "label": "Kolom nama", "color": "blue"},
+          {"text": "\"Andi\"", "label": "Kriteria nama", "color": "green"},
+          {"text": "C2:C8", "label": "Kolom status", "color": "purple"},
+          {"text": "\"Telat\"", "label": "Kriteria status", "color": "pink"}
+        ],
+        "lines": [
+          {"t": "Pakai COUNTIFS. Ketik COUNTIFS, blok kolom nama lalu pilih Andi,"},
+          {"t": "koma, blok kolom status lalu pilih Telat."}
+        ]
+      },
+      {
+        "type": "sheet",
+        "title": "Andi Telat Berapa Kali?",
+        "bar": "=COUNTIFS(A2:A8, \"Andi\", C2:C8, \"Telat\")",
+        "columns": ["Nama", "Tanggal", "Status"],
+        "rows": [
+          ["Budi", "01/12", "Hadir"],
+          ["Andi", "01/12", "Telat"],
+          ["Siti", "02/12", "Hadir"],
+          ["Andi", "02/12", "Hadir"],
+          ["Andi", "03/12", "Telat"],
+          ["Budi", "03/12", "Telat"],
+          ["Andi", "04/12", "Telat"]
+        ],
+        "highlightRows": [1, 4, 6],
+        "colorize": {"Telat": "red", "Hadir": "green"},
+        "result": {"label": "Andi Telat", "value": "3 kali"},
+        "lines": [
+          {"t": "Enter! Langsung keluar angkanya, akurat seratus persen!"}
+        ]
+      },
+      {
+        "type": "compare",
+        "style": "neutral",
+        "title": "Jangan Ketuker!",
+        "leftLabel": "SUMIFS ➕",
+        "rightLabel": "COUNTIFS 🔢",
+        "left": ["Menjumlahkan angka", "Total Rp penjualan", "Hasil: Rp 1.350.000"],
+        "right": ["Menghitung baris", "Berapa kali telat", "Hasil: 3 kali"],
+        "lines": [
+          {"t": "Bedanya: SUMIFS menjumlahkan nominal uang atau angka,"},
+          {"t": "sedangkan COUNTIFS menghitung berapa banyak baris yang cocok."}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Cocok buat...",
+        "items": [
+          {"icon": "🗓️", "text": "Rekap absensi"},
+          {"icon": "📦", "text": "Hitung stok barang"},
+          {"icon": "🛒", "text": "Laporan order lunas"}
+        ],
+        "lines": [
+          {"t": "Cocok buat rekap absensi, stok barang, sampai laporan jualan online."}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Jangan sampai lupa!",
+        "lines": [
+          {"t": "Save video ini biar nggak lupa bedanya,"},
+          {"t": "dan follow buat belajar Excel santai tiap hari!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep07",
+    "number": 7,
+    "title": "Conditional Formatting",
+    "emoji": "🎨",
+    "coverTitle": "LAPORAN BERWARNA OTOMATIS",
+    "coverHighlight": "Conditional Formatting",
+    "coverSub": "Biar bos langsung paham",
+    "coverFormula": "🎨  Home ➜ Conditional Formatting",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "🎨",
+        "title": "LAPORAN PUTIH POLOS?",
+        "highlight": "Bos susah baca!",
+        "sub": "Conditional Formatting",
+        "lines": [
+          {"t": "Laporan Excelmu masih putih polos semua?"},
+          {"t": "Pantes bos susah baca mana yang aman dan mana yang bahaya!"}
+        ]
+      },
+      {
+        "type": "list",
+        "bad": true,
+        "title": "Kalau diwarnai manual...",
+        "items": [
+          {"icon": "🖌️", "text": "Warnain satu-satu"},
+          {"icon": "🔁", "text": "Status ganti = warnain ulang"},
+          {"icon": "👀", "text": "Data penting kelewat"}
+        ],
+        "stamp": "RIBET!",
+        "lines": [
+          {"t": "Jangan warnain sel satu per satu pakai ikon cat,"},
+          {"t": "pakai Conditional Formatting biar warnanya berubah otomatis!"}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Caranya",
+        "items": [
+          {"icon": "1️⃣", "text": "Blok kolom status"},
+          {"icon": "2️⃣", "text": "Home ➜ Conditional Formatting"},
+          {"icon": "3️⃣", "text": "Highlight Cells Rules"},
+          {"icon": "4️⃣", "text": "\"Lunas\" = Hijau, \"Belum\" = Merah"}
+        ],
+        "lines": [
+          {"t": "Blok kolom statusnya, klik Home, pilih Conditional Formatting,"},
+          {"t": "lalu Highlight Cells Rules. Ketik Lunas, pilih warna hijau,"},
+          {"t": "ulangi buat Belum Bayar dengan warna merah!"}
+        ]
+      },
+      {
+        "type": "sheet",
+        "title": "Warna Berubah Otomatis!",
+        "columns": ["Pelanggan", "Tagihan", "Status"],
+        "rows": [
+          ["Toko Maju", "Rp 850.000", "LUNAS"],
+          ["CV Berkah", "Rp 1.200.000", "BELUM BAYAR"],
+          ["Warung Sari", "Rp 450.000", "LUNAS"],
+          ["PT Sinar", "Rp 2.100.000", "LUNAS"],
+          ["Toko Jaya", "Rp 600.000", "BELUM BAYAR"],
+          ["Kedai Kopi", "Rp 300.000", "LUNAS"]
+        ],
+        "colorize": {"LUNAS": "green", "BELUM BAYAR": "red"},
+        "dataBarCol": 1,
+        "lines": [
+          {"t": "Begitu statusnya diganti jadi Lunas, warnanya langsung berubah hijau!"}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Bonus Fitur Keren",
+        "items": [
+          {"icon": "📊", "text": "Data Bars = grafik mini di sel"},
+          {"icon": "🌡️", "text": "Color Scales = gradasi warna"},
+          {"icon": "⭐", "text": "Icon Sets = ikon status"}
+        ],
+        "lines": [
+          {"t": "Pakai juga Data Bars biar ada grafik batang mini di dalam sel,"},
+          {"t": "laporanmu langsung kelihatan profesional kayak dashboard mahal!"}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Upgrade laporanmu!",
+        "lines": [
+          {"t": "Save video ini buat upgrade laporanmu,"},
+          {"t": "dan follow buat trik selanjutnya!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep08",
+    "number": 8,
+    "title": "Dropdown List",
+    "emoji": "🔽",
+    "coverTitle": "ANTI TYPO INPUT DATA",
+    "coverHighlight": "Dropdown List",
+    "coverSub": "Pakai Data Validation",
+    "coverFormula": "🔽  Data ➜ Data Validation ➜ List",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "🔽",
+        "title": "RUMUS ERROR GARA-GARA TYPO?",
+        "highlight": "Pakai Dropdown!",
+        "sub": "Data Validation",
+        "lines": [
+          {"t": "Rumus Excelmu sering error gara-gara orang lain typo pas input data?"},
+          {"t": "Kunci pakai Dropdown List ini!"}
+        ]
+      },
+      {
+        "type": "list",
+        "bad": true,
+        "title": "Input tanpa dropdown...",
+        "items": [
+          {"icon": "❌", "text": "\"Jkt\" bukan \"Jakarta\""},
+          {"icon": "❌", "text": "\"Jakrata\" salah ketik"},
+          {"icon": "💥", "text": "Rekap SUMIFS jadi kacau"}
+        ],
+        "stamp": "DATA NGGAK KONSISTEN",
+        "lines": [
+          {"t": "Harusnya Jakarta, malah diketik Jkt atau Jakrata!", "s": "Harusnya Jakarta, malah diketik je ka te, atau Jakrata!"},
+          {"t": "Akibatnya rumus rekapmu jadi kacau."}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Caranya",
+        "items": [
+          {"icon": "1️⃣", "text": "Blok kolom input"},
+          {"icon": "2️⃣", "text": "Tab Data ➜ Data Validation"},
+          {"icon": "3️⃣", "text": "Allow: List"},
+          {"icon": "4️⃣", "text": "Source: Jakarta, Bandung, ..."}
+        ],
+        "lines": [
+          {"t": "Blok kolomnya, klik tab Data, lalu pilih Data Validation."},
+          {"t": "Di bagian Allow ubah jadi List, isi pilihannya di Source, klik OK!"}
+        ]
+      },
+      {
+        "type": "dropdown",
+        "title": "Tinggal Klik & Pilih!",
+        "label": "Kota",
+        "placeholder": "Pilih kota...",
+        "options": ["Jakarta", "Bandung", "Surabaya", "Medan"],
+        "selected": 0,
+        "lines": [
+          {"t": "Sekarang tiap klik sel itu, muncul menu pilihan yang tinggal diklik!"}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Hasilnya",
+        "items": [
+          {"icon": "⚡", "text": "Input 3x lebih cepat"},
+          {"icon": "✅", "text": "100% bebas typo"},
+          {"icon": "📊", "text": "Rumus rekap anti error"}
+        ],
+        "lines": [
+          {"t": "Input data jadi tiga kali lebih cepat, seratus persen bebas typo,"},
+          {"t": "dan rumus rekapmu nggak bakal error lagi."}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Kerja makin rapi!",
+        "lines": [
+          {"t": "Save trik ini biar kerjamu makin rapi,"},
+          {"t": "dan follow buat tips Excel lainnya!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep09",
+    "number": 9,
+    "title": "Hapus Data Dobel",
+    "emoji": "👯",
+    "coverTitle": "HAPUS DATA DOBEL",
+    "coverHighlight": "2 Cara Cepat",
+    "coverSub": "Remove Duplicates vs UNIQUE",
+    "coverFormula": "=UNIQUE(A2:A20)",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "👯",
+        "title": "DATA PELANGGAN DOBEL?",
+        "highlight": "Jangan hapus manual!",
+        "sub": "Ada 2 cara cepat",
+        "lines": [
+          {"t": "Punya ratusan data pelanggan tapi banyak nama yang dobel?"},
+          {"t": "Jangan hapus manual, takutnya data penting ikut kehapus!"}
+        ]
+      },
+      {
+        "type": "sheet",
+        "title": "Cara 1: Remove Duplicates",
+        "bar": "Data ➜ Remove Duplicates ➜ OK",
+        "columns": ["Nama", "Kota"],
+        "rows": [
+          ["Budi", "Jakarta"],
+          ["Siti", "Bandung"],
+          ["Budi", "Jakarta"],
+          ["Andi", "Surabaya"],
+          ["Dewi", "Medan"],
+          ["Siti", "Bandung"]
+        ],
+        "removeRows": [2, 5],
+        "lines": [
+          {"t": "Cara pertama: blok tabelmu, masuk tab Data, klik Remove Duplicates,"},
+          {"t": "klik OK, dalam dua detik semua data ganda langsung hilang!"}
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Cara 2: Rumus UNIQUE",
+        "cell": "D2",
+        "formula": "=UNIQUE(A2:A20)",
+        "args": [
+          {"text": "UNIQUE", "label": "Ambil data unik", "color": "green"},
+          {"text": "A2:A20", "label": "Kolom datanya", "color": "blue"}
+        ],
+        "lines": [
+          {"t": "Cara kedua lebih aman karena nggak merusak data asli: rumus UNIQUE."},
+          {"t": "Ketik UNIQUE, blok kolom datanya, tutup kurung, Enter!"}
+        ]
+      },
+      {
+        "type": "compare",
+        "style": "neutral",
+        "markDup": true,
+        "title": "Data Asli Tetap Aman",
+        "leftLabel": "Data Asli",
+        "rightLabel": "=UNIQUE() ✨",
+        "left": ["Budi", "Siti", "Budi", "Andi", "Siti", "Dewi"],
+        "right": ["Budi", "Siti", "Andi", "Dewi"],
+        "lines": [
+          {"t": "Excel langsung bikin daftar baru yang bersih tanpa duplikat,"},
+          {"t": "dan otomatis update kalau ada data baru masuk!"}
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Pilih yang mana?",
+        "items": [
+          {"icon": "🧹", "text": "Remove Duplicates ➜ hapus permanen"},
+          {"icon": "🔄", "text": "UNIQUE ➜ laporan dinamis"}
+        ],
+        "lines": [
+          {"t": "Pakai Remove Duplicates buat bersih-bersih cepat, atau UNIQUE buat laporan dinamis."}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Ingat dua-duanya!",
+        "lines": [
+          {"t": "Save video ini biar ingat dua-duanya,"},
+          {"t": "dan follow buat trik Excel lainnya!"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ep10",
+    "number": 10,
+    "title": "4 Shortcut Wajib",
+    "emoji": "⌨️",
+    "coverTitle": "4 SHORTCUT WAJIB",
+    "coverHighlight": "Biar Dikira Pro",
+    "coverSub": "Anak kantor wajib tau",
+    "coverFormula": "Alt+=  •  Ctrl+T  •  Ctrl+;",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "⌨️",
+        "title": "4 SHORTCUT EXCEL WAJIB",
+        "highlight": "Biar dikira pro!",
+        "sub": "Kerja 1 jam jadi 30 detik",
+        "lines": [
+          {"t": "Hafalkan empat shortcut Excel ini,"},
+          {"t": "dijamin teman sekantormu bakal ngira kamu pro banget!"}
+        ]
+      },
+      {
+        "type": "keys",
+        "title": "#1 Jumlahin Instan",
+        "combos": [
+          {"keys": ["Alt", "="], "desc": "AutoSum Instan", "effect": "Σ =SUM(B2:B9) langsung muncul!"}
+        ],
+        "lines": [
+          {"t": "Pertama, Alt + = : klik di bawah angkanya, tekan, Enter, langsung ketotal!", "s": "Pertama, Alt sama dengan. Klik di bawah angkanya, tekan Alt sama dengan, Enter, langsung ketotal!"}
+        ]
+      },
+      {
+        "type": "keys",
+        "title": "#2 Jadi Tabel Resmi",
+        "combos": [
+          {"keys": ["Ctrl", "T"], "desc": "Format as Table", "effect": "Filter + warna selang-seling otomatis"}
+        ],
+        "lines": [
+          {"t": "Kedua, Ctrl + T: data polos langsung jadi tabel lengkap dengan filter!", "s": "Kedua, Control T. Data polos langsung jadi tabel resmi lengkap dengan filter dan warna selang-seling!"}
+        ]
+      },
+      {
+        "type": "keys",
+        "title": "#3 Rapikan Kolom",
+        "combos": [
+          {"keys": ["Alt", "H", "O", "I"], "desc": "AutoFit Lebar Kolom", "effect": "#### ➜ angka kelihatan rapi"}
+        ],
+        "lines": [
+          {"t": "Ketiga, Alt H O I: kolom kekecilan sampai muncul tanda pagar? Langsung rapi!", "s": "Ketiga, Alt, H, O, I. Kolom kekecilan sampai muncul tanda pagar? Langsung rapi otomatis!"}
+        ]
+      },
+      {
+        "type": "keys",
+        "title": "#4 Tanggal Hari Ini",
+        "combos": [
+          {"keys": ["Ctrl", ";"], "desc": "Isi Tanggal Hari Ini", "effect": "05/12/2026 muncul seketika"}
+        ],
+        "lines": [
+          {"t": "Keempat, Ctrl + ; : tanggal hari ini langsung muncul tanpa ngetik!", "s": "Keempat, Control titik koma. Tanggal hari ini langsung muncul tanpa ngetik!"}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Mana yang baru kamu tahu?",
+        "question": "Tulis nomornya di komentar! 👇",
+        "lines": [
+          {"t": "Dari keempat shortcut tadi, mana yang baru kamu tahu? Tulis di komentar,"},
+          {"t": "save biar nggak lupa, dan follow buat trik Excel berikutnya!"}
+        ]
+      }
+    ]
+  }
+]
