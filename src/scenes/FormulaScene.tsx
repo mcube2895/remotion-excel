@@ -2,6 +2,7 @@ import React from 'react';
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT, MONO, TONES} from '../theme';
 import {SceneFrame, SceneTitle, card, pop} from '../components/ui';
+import {AnimatedArrow, ExcelCursor} from '../components/MotionFX';
 
 type ArgItem = {text: string; label: string; color: string};
 
@@ -98,7 +99,12 @@ export const FormulaScene: React.FC<Props> = ({title, cell, formula, args}) => {
       </div>
 
       {/* Color-Coded Argument Breakdown Pills */}
-      <div style={{width: '100%', display: 'flex', flexDirection: 'column', gap: 14}}>
+      <div style={{position: 'relative', width: '100%', display: 'flex', flexDirection: 'column', gap: 14}}>
+        <AnimatedArrow
+          startFrame={22}
+          color={C.pink}
+          style={{position: 'absolute', top: -42, right: 16, zIndex: 20}}
+        />
         {args.map((arg, idx) => {
           const tone = TONES[arg.color] || TONES.blue;
           const aPop = pop(frame, fps, 28 + idx * 12, 12, 190);
@@ -146,6 +152,7 @@ export const FormulaScene: React.FC<Props> = ({title, cell, formula, args}) => {
           );
         })}
       </div>
+      <ExcelCursor fromX={680} fromY={480} toX={280} toY={240} moveStart={2} moveEnd={14} clickFrame={14} />
     </SceneFrame>
   );
 };

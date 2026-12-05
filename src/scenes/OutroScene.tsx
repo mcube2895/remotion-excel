@@ -2,6 +2,7 @@ import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {BRAND, C, FONT} from '../theme';
 import {SceneFrame, SceneTitle, card, pop} from '../components/ui';
+import {AnimatedArrow, ExcelCursor} from '../components/MotionFX';
 
 type Props = {
   title: string;
@@ -37,7 +38,12 @@ export const OutroScene: React.FC<Props> = ({title, question}) => {
         </div>
       )}
 
-      <div style={{width: '100%', display: 'flex', flexDirection: 'column', gap: 18}}>
+      <div style={{position: 'relative', width: '100%', display: 'flex', flexDirection: 'column', gap: 18}}>
+        <AnimatedArrow
+          startFrame={16}
+          color={C.pink}
+          style={{position: 'absolute', right: 20, top: -64, zIndex: 20}}
+        />
         <div
           style={{
             ...card,
@@ -83,6 +89,7 @@ export const OutroScene: React.FC<Props> = ({title, question}) => {
           <span style={{fontSize: 48}}>➕</span>
         </div>
       </div>
+      <ExcelCursor fromX={240} fromY={620} toX={640} toY={460} moveStart={14} moveEnd={30} clickFrame={32} />
     </SceneFrame>
   );
 };

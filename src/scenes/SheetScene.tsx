@@ -2,6 +2,7 @@ import React from 'react';
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT, MONO} from '../theme';
 import {SceneFrame, SceneTitle, card, pop} from '../components/ui';
+import {AnimatedArrow, ExcelCursor} from '../components/MotionFX';
 
 type Props = {
   title: string;
@@ -196,28 +197,37 @@ export const SheetScene: React.FC<Props> = ({
       </div>
 
       {result && (
-        <div
-          style={{
-            background: `linear-gradient(135deg, ${C.green}, ${C.greenBright})`,
-            color: C.white,
-            borderRadius: 24,
-            padding: '18px 34px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 20,
-            boxShadow: '0 16px 36px rgba(16,124,65,0.32)',
-            transform: `scale(${resPop})`,
-            opacity: resPop,
-          }}
-        >
-          <span style={{fontFamily: FONT, fontSize: 25, fontWeight: 700, opacity: 0.92}}>
-            {result.label}:
-          </span>
-          <span style={{fontFamily: FONT, fontSize: 36, fontWeight: 900, color: C.yellow}}>
-            {result.value}
-          </span>
+        <div style={{position: 'relative'}}>
+          <AnimatedArrow
+            startFrame={32}
+            color={C.orange}
+            flip
+            style={{position: 'absolute', left: -95, top: -30}}
+          />
+          <div
+            style={{
+              background: `linear-gradient(135deg, ${C.green}, ${C.greenBright})`,
+              color: C.white,
+              borderRadius: 24,
+              padding: '18px 34px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 20,
+              boxShadow: '0 16px 36px rgba(16,124,65,0.32)',
+              transform: `scale(${resPop})`,
+              opacity: resPop,
+            }}
+          >
+            <span style={{fontFamily: FONT, fontSize: 25, fontWeight: 700, opacity: 0.92}}>
+              {result.label}:
+            </span>
+            <span style={{fontFamily: FONT, fontSize: 36, fontWeight: 900, color: C.yellow}}>
+              {result.value}
+            </span>
+          </div>
         </div>
       )}
+      <ExcelCursor fromX={700} fromY={560} toX={440} toY={360} moveStart={8} moveEnd={22} clickFrame={24} />
     </SceneFrame>
   );
 };

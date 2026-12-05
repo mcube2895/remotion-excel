@@ -2,6 +2,7 @@ import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from '../theme';
 import {SceneFrame, SceneTitle, card, pop} from '../components/ui';
+import {AnimatedUnderline} from '../components/MotionFX';
 
 type Props = {
   emoji: string;
@@ -57,6 +58,7 @@ export const HookScene: React.FC<Props> = ({emoji, title, highlight, sub}) => {
       >
         {highlight}
       </div>
+      <AnimatedUnderline startFrame={20} width={380} color={C.yellow} />
 
       <div
         style={{

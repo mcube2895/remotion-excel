@@ -2,6 +2,7 @@ import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from '../theme';
 import {SceneFrame, SceneTitle, card, pop} from '../components/ui';
+import {ExcelCursor} from '../components/MotionFX';
 
 type Props = {
   title: string;
@@ -110,6 +111,8 @@ export const DropdownScene: React.FC<Props> = ({title, label, placeholder, optio
           })}
         </div>
       </div>
+      <ExcelCursor fromX={260} fromY={540} toX={760} toY={300} moveStart={6} moveEnd={20} clickFrame={21} hideAt={32} />
+      <ExcelCursor fromX={760} fromY={300} toX={380} toY={410} moveStart={32} moveEnd={48} clickFrame={50} />
     </SceneFrame>
   );
 };

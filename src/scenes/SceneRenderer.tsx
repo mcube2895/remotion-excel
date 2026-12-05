@@ -10,8 +10,11 @@ import {DropdownScene} from './DropdownScene';
 import {FlowScene} from './FlowScene';
 import {OutroScene} from './OutroScene';
 
+import {CameraPunch} from '../components/MotionFX';
+
 export const SceneRenderer: React.FC<{scene: SceneDef}> = ({scene}) => {
-  switch (scene.type) {
+  const renderInner = () => {
+    switch (scene.type) {
     case 'hook':
       return (
         <HookScene
@@ -94,5 +97,8 @@ export const SceneRenderer: React.FC<{scene: SceneDef}> = ({scene}) => {
       return <OutroScene title={scene.title} question={scene.question} />;
     default:
       return null;
-  }
+    }
+  };
+
+  return <CameraPunch>{renderInner()}</CameraPunch>;
 };
