@@ -1,0 +1,78 @@
+name: Render Edukasi Excel (MP4 + Sampul)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Pilih episode Excel yang mau dirender (ep01 - ep10)'
+        required: true
+        default: 'ep01'
+        type: choice
+        options:
+          - ep01
+          - ep02
+          - ep03
+          - ep04
+          - ep05
+          - ep06
+          - ep07
+          - ep08
+          - ep09
+          - ep10
+
+jobs:
+  render:
+    name: Render Episode Excel (MP4 + Sampul PNG)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install FFmpeg & Chromium libs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: TypeScript type check
+        run: npm run typecheck
+
+      - name: Prepare audio (Gemini TTS Puck 1-Call + Upbeat BGM + SFX)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOICE_NAME: ${{ secrets.GEMINI_VOICE_NAME }}
+          EP_ID: ${{ github.event.inputs.episode || 'ep01' }}
+        run: node scripts/prepare-audio.mjs "$EP_ID"
+
+      - name: Render Sampul (1080x1920 PNG)
+        env:
+          EP_ID: ${{ github.event.inputs.episode || 'ep01' }}
+        run: npx remotion still "cover-${EP_ID}" "out/sampul-${EP_ID}.png"
+
+      - name: Render Video Episode (1080x1920 MP4)
+        env:
+          EP_ID: ${{ github.event.inputs.episode || 'ep01' }}
+        run: npx remotion render "$EP_ID" "out/${EP_ID}-edukasi-excel.mp4" --props="render-props-${EP_ID}.json" --codec=h264 --crf=18
+
+      - name: Upload Video MP4, Sampul PNG & Cached Audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: Excel-Tips-${{ github.event.inputs.episode || 'ep01' }}
+          path: |
+            out/*.mp4
+            out/*.png
+            public/audio/vo_*_ready.mp3
+          retention-days: 30
