@@ -23,6 +23,7 @@ on:
           - ep08
           - ep09
           - ep10
+          - reply-outlet-salesman
 
 jobs:
   render:
