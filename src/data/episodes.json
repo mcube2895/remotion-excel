@@ -889,5 +889,102 @@
         ]
       }
     ]
+  },
+  {
+    "id": "reply-outlet-salesman",
+    "number": 0,
+    "title": "Hitung Outlet Salesman",
+    "emoji": "🏪",
+    "coverTitle": "HITUNG OUTLET SALESMAN",
+    "coverHighlight": "Data Bergerak!",
+    "coverSub": "Otomatis update & anti dobel",
+    "coverFormula": "=COUNTA(UNIQUE(FILTER(B:B, A:A=E2)))",
+    "scenes": [
+      {
+        "type": "hook",
+        "emoji": "🏪",
+        "comment": {
+          "user": "teruslah bertahan",
+          "text": "bantu cara banyaknya outlet transaksi dari berbagai salesman bang, yg mana datanya bergerak. Misal si Andi 10 outlet, si Budi 6 outlet"
+        },
+        "title": "HITUNG OUTLET SALESMAN?",
+        "highlight": "Otomatis Update!",
+        "sub": "Walau datanya terus bergerak",
+        "lines": [
+          {"t": "Pertanyaan keren banget! Gimana cara hitung banyaknya outlet transaksi tiap salesman,"},
+          {"t": "yang datanya terus bergerak tiap hari?"}
+        ]
+      },
+      {
+        "type": "keys",
+        "title": "Step 1: Biar Data Otomatis Gerak",
+        "combos": [
+          {"keys": ["Ctrl", "T"], "desc": "Ubah Jadi Excel Table", "effect": "Tambah baris baru ➜ rumus otomatis ikut!"}
+        ],
+        "lines": [
+          {"t": "Langkah pertama yang wajib: blok tabel transaksimu lalu tekan Ctrl + T buat jadiin Excel Table!", "s": "Langkah pertama yang wajib: blok tabel transaksimu lalu tekan Control T buat jadiin Excel Table!"},
+          {"t": "Jadi setiap ada transaksi baru masuk di bawah, rumusnya langsung ikut bergerak otomatis!"}
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Step 2: Hitung Outlet Unik",
+        "cell": "F2",
+        "formula": "=COUNTA(UNIQUE(FILTER(B:B, A:A=E2)))",
+        "args": [
+          {"text": "FILTER(B:B, A:A=E2)", "label": "Ambil outlet milik Andi", "color": "blue"},
+          {"text": "UNIQUE(...)", "label": "Buang outlet yang dobel", "color": "green"},
+          {"text": "COUNTA(...)", "label": "Hitung jumlah outletnya", "color": "yellow"}
+        ],
+        "lines": [
+          {"t": "Nah, biar outlet yang beli dua kali tetap dihitung satu outlet,"},
+          {"t": "pakai gabungan tiga rumus ini: FILTER buat saring outlet milik Andi,"},
+          {"t": "UNIQUE buat buang outlet dobel, lalu COUNTA buat hitung total outletnya!"}
+        ]
+      },
+      {
+        "type": "sheet",
+        "title": "Data Bergerak ➜ Langsung Hitung!",
+        "bar": "=COUNTA(UNIQUE(FILTER(B2:B8, A2:A8=\"Andi\")))",
+        "columns": ["Salesman", "Outlet", "Tanggal"],
+        "rows": [
+          ["Andi", "Toko Maju", "01/12"],
+          ["Budi", "Warung Sari", "01/12"],
+          ["Andi", "Toko Jaya", "02/12"],
+          ["Andi", "Toko Maju", "03/12"],
+          ["Budi", "Toko Berkah", "03/12"],
+          ["Andi", "Toko Sinar", "04/12"],
+          ["Andi", "Toko Abadi", "05/12"]
+        ],
+        "highlightRows": [0, 2, 3, 5, 6],
+        "result": {"label": "Outlet Unik Andi", "value": "4 Outlet"},
+        "lines": [
+          {"t": "Lihat! Walau Andi transaksi ke Toko Maju dua kali, yang terhitung cuma outlet uniknya!"},
+          {"t": "Begitu ada transaksi baru masuk di bawah, angkanya langsung naik sendiri!"}
+        ]
+      },
+      {
+        "type": "compare",
+        "style": "neutral",
+        "title": "Beda Rumus, Jangan Ketuker!",
+        "leftLabel": "Total Transaksi",
+        "rightLabel": "Total Outlet Unik ✨",
+        "left": ["=COUNTIF(A:A, E2)", "Hitung semua baris", "Toko sama dihitung 2x"],
+        "right": ["=COUNTA(UNIQUE(FILTER(...)))", "Hitung outlet aktif", "Toko sama tetap dihitung 1"],
+        "lines": [
+          {"t": "Bedanya: kalau mau hitung total berapa kali transaksi pakai COUNTIF,"},
+          {"t": "tapi kalau mau hitung jumlah outlet aktifnya, pakai COUNTA UNIQUE FILTER tadi!"}
+        ]
+      },
+      {
+        "type": "outro",
+        "title": "Semoga terbantu ya!",
+        "question": "Punya kasus Excel lain? Komen di bawah! 👇",
+        "lines": [
+          {"t": "Semoga langsung beres kerjaannya ya!"},
+          {"t": "Save biar nggak lupa, dan kalau punya masalah Excel lain, komen aja di bawah biar aku buatin videonya!"}
+        ]
+      }
+    ]
   }
 ]

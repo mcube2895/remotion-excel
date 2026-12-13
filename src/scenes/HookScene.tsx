@@ -9,9 +9,10 @@ type Props = {
   title: string;
   highlight: string;
   sub: string;
+  comment?: {user: string; text: string};
 };
 
-export const HookScene: React.FC<Props> = ({emoji, title, highlight, sub}) => {
+export const HookScene: React.FC<Props> = ({emoji, title, highlight, sub, comment}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
@@ -21,23 +22,67 @@ export const HookScene: React.FC<Props> = ({emoji, title, highlight, sub}) => {
   const floatY = Math.sin(frame * 0.14) * 6;
 
   return (
-    <SceneFrame gap={26}>
-      <div
-        style={{
-          ...card,
-          width: 170,
-          height: 170,
-          borderRadius: 42,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: 92,
-          border: `4px solid ${C.greenBright}`,
-          transform: `translateY(${floatY}px) scale(${iconPop}) rotate(${(1 - iconPop) * -18}deg)`,
-        }}
-      >
-        {emoji}
-      </div>
+    <SceneFrame gap={22}>
+      {comment ? (
+        <div
+          style={{
+            ...card,
+            width: '100%',
+            padding: '24px 28px',
+            borderRadius: 28,
+            border: `3.5px solid ${C.ink}`,
+            boxShadow: '0 18px 40px rgba(15,23,42,0.16)',
+            transform: `scale(${iconPop}) rotate(-1deg)`,
+          }}
+        >
+          <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10}}>
+            <span
+              style={{
+                background: C.pink,
+                color: C.white,
+                fontFamily: FONT,
+                fontSize: 18,
+                fontWeight: 900,
+                padding: '5px 14px',
+                borderRadius: 999,
+              }}
+            >
+              💬 BALAS KOMEN
+            </span>
+            <span style={{fontFamily: FONT, fontSize: 22, fontWeight: 800, color: C.muted}}>
+              @{comment.user}
+            </span>
+          </div>
+          <div
+            style={{
+              fontFamily: FONT,
+              fontSize: 27,
+              fontWeight: 800,
+              color: C.ink,
+              lineHeight: 1.32,
+            }}
+          >
+            "{comment.text}"
+          </div>
+        </div>
+      ) : (
+        <div
+          style={{
+            ...card,
+            width: 170,
+            height: 170,
+            borderRadius: 42,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: 92,
+            border: `4px solid ${C.greenBright}`,
+            transform: `translateY(${floatY}px) scale(${iconPop}) rotate(${(1 - iconPop) * -18}deg)`,
+          }}
+        >
+          {emoji}
+        </div>
+      )}
 
       <SceneTitle text={title} size={64} />
 

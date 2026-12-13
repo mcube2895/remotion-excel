@@ -3,7 +3,11 @@ import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from '../theme';
 import {Cue} from '../data/types';
 
-/** Subtitle karaoke: kata yang sedang diucapkan menyala kuning */
+/**
+ * Subtitle karaoke dengan bobot panjang kata & tanda baca:
+ * Kata pendek ("di", "ke") lebih cepat lewat, kata panjang ("VLOOKUP", "Conditional")
+ * mendapat durasi sorotan kuning yang proporsional dengan ucapan asli!
+ */
 export const Subtitle: React.FC<{cue?: Cue}> = ({cue}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -16,8 +20,24 @@ export const Subtitle: React.FC<{cue?: Cue}> = ({cue}) => {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+
   const words = cue.text.split(' ');
-  const active = Math.min(words.length - 1, Math.floor(prog * words.length));
+  const weights = words.map((w) => {
+    const cleanLen = w.replace(/[^a-zA-Z0-9]/g, '').length;
+    const pauseBonus = /[.!?]$/.test(w) ? 4 : /[,;:]$/.test(w) ? 2.5 : 0;
+    return Math.max(2.2, cleanLen + pauseBonus);
+  });
+  const totalW = weights.reduce((a, b) => a + b, 0);
+
+  let active = words.length - 1;
+  let acc = 0;
+  for (let i = 0; i < words.length; i++) {
+    acc += weights[i] / totalW;
+    if (prog <= acc) {
+      active = i;
+      break;
+    }
+  }
 
   return (
     <div

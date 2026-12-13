@@ -78,7 +78,7 @@ export const Header: React.FC<{ep: Episode}> = ({ep}) => {
           >
             X
           </span>
-          {BRAND.series} #{String(ep.number).padStart(2, '0')}
+          {ep.number > 0 ? `${BRAND.series} #${String(ep.number).padStart(2, '0')}` : '💬 BALAS KOMEN'}
         </div>
         <div
           style={{

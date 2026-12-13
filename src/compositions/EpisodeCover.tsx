@@ -43,7 +43,10 @@ export const EpisodeCover: React.FC<CoverProps> = ({episodeId}) => {
             boxShadow: '0 14px 32px rgba(16,124,65,0.32)',
           }}
         >
-          {BRAND.series} #{String(ep.number).padStart(2, '0')} • {BRAND.handle}
+          {ep.number > 0
+            ? `${BRAND.series} #${String(ep.number).padStart(2, '0')}`
+            : '💬 BALAS KOMEN'}{' '}
+          • {BRAND.handle}
         </div>
       </div>
 

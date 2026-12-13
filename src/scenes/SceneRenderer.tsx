@@ -22,6 +22,7 @@ export const SceneRenderer: React.FC<{scene: SceneDef}> = ({scene}) => {
           title={scene.title}
           highlight={scene.highlight}
           sub={scene.sub}
+          comment={scene.comment}
         />
       );
     case 'list':
